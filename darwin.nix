@@ -7,6 +7,19 @@
   # The Determinate installer manages the Nix daemon and nix.conf itself.
   nix.enable = false;
 
+  # nix.gc needs nix.enable, so schedule garbage collection ourselves. Runs as
+  # root so old system generations get cleaned too.
+  launchd.daemons.nix-gc.serviceConfig = {
+    ProgramArguments = [
+      "/nix/var/nix/profiles/default/bin/nix-collect-garbage"
+      "--delete-older-than"
+      "30d"
+    ];
+    StartCalendarInterval = [{ Weekday = 0; Hour = 3; Minute = 0; }]; # Sundays 03:00
+    StandardOutPath = "/var/log/nix-gc.log";
+    StandardErrorPath = "/var/log/nix-gc.log";
+  };
+
   system.primaryUser = "stepbeek";
   users.users.stepbeek.home = "/Users/stepbeek";
 
@@ -62,12 +75,22 @@
 
     casks = [
       "jimeh/emacs-builds/emacs-app" # what's installed; homebrew/cask's emacs-app is a different build
+      "1password"
+      "beekeeper-studio"
+      "claude"
+      "firefox"
       "font-jetbrains-mono-nerd-font"
       "ghostty"
       "gimp"
       "moonlight"
       "ngrok"
       "react-native-debugger"
+      "rectangle"
+      "signal"
+      "slack"
+      "thunderbird"
+      "vlc"
+      "whatsapp"
     ];
   };
 
