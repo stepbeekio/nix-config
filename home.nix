@@ -158,6 +158,8 @@ in
       complete -o nospace -C terraform terraform
 
       alias biff='clj -M:dev'
+
+      export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
     '';
   };
 
