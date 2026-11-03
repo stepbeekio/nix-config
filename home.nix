@@ -108,9 +108,27 @@ in
 
   programs.jujutsu = {
     enable = true;
-    settings.user = {
-      name = "Stephen van Beek";
-      email = "stephen.van.beek@hey.com";
+    settings = {
+      user = {
+        name = "Stephen van Beek";
+        email = "stephen.van.beek@hey.com";
+      };
+
+      ui = {
+        editor = "nvim";
+        default-command = "log"; # bare `jj` shows the log
+        # Syntax-aware diffs; `jj diff --git` still gives a patch.
+        diff-formatter = [ "${pkgs.difftastic}/bin/difft" "--color=always" "$left" "$right" ];
+      };
+
+      aliases = {
+        # Pull the nearest bookmark(s) up to the last real change.
+        tug = [ "bookmark" "advance" "--to" "@-" ];
+        # All in-flight (mutable) work, plus @ and trunk for context.
+        l = [ "log" "-r" "present(@) | present(trunk()) | mutable()" ];
+        # Full history.
+        la = [ "log" "-r" "all()" ];
+      };
     };
   };
 
@@ -156,6 +174,9 @@ in
 
       autoload -U +X bashcompinit && bashcompinit
       complete -o nospace -C terraform terraform
+
+      # Dynamic jj completions (bookmarks, revisions, aliases).
+      source <(COMPLETE=zsh jj)
 
       alias biff='clj -M:dev'
 
@@ -211,6 +232,9 @@ in
 
   xdg.configFile."nvim".source = repoConfig "nvim";
   xdg.configFile."doom".source = repoConfig "doom";
+
+  # Only the global instructions file; the rest of ~/.claude is Claude Code's state.
+  home.file.".claude/CLAUDE.md".source = repoConfig "claude/CLAUDE.md";
 
   programs.home-manager.enable = true;
 

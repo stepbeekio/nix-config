@@ -6,12 +6,29 @@ return {
     ---@type agentic.PartialUserConfig
     opts = {
       provider = "claude-agent-acp",
+      acp_providers = {
+        ["claude-agent-acp"] = {
+          env = {
+            CLAUDE_CODE_ENTRYPOINT = "agentic-nvim",
+            -- Use the native installer's claude rather than the nixpkgs one the
+            -- adapter is wrapped with: nixpkgs forces CLAUDE_CODE_CERT_STORE=system,
+            -- which fails TLS verification here (UNABLE_TO_GET_ISSUER_CERT_LOCALLY).
+            CLAUDE_CODE_EXECUTABLE = vim.fn.expand("~/.local/bin/claude"),
+          },
+        },
+      },
     },
     keys = {
       {
         "<C-\\>",
         function() require("agentic").toggle() end,
         mode = { "n", "v", "i" },
+        desc = "Toggle Agentic Chat",
+      },
+      {
+        "<leader>aa",
+        function() require("agentic").toggle() end,
+        mode = { "n", "v" },
         desc = "Toggle Agentic Chat",
       },
       {
