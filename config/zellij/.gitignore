@@ -1,0 +1,2 @@
+# Zellij writes a backup here whenever it rewrites config.kdl itself.
+*.bak

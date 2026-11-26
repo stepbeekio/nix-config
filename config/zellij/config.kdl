@@ -1,0 +1,14 @@
+// Zellij config, symlinked to ~/.config/zellij from ~/.config/nix-darwin.
+// Edits take effect without a rebuild. Reference: https://zellij.dev/documentation/configuration
+
+// Don't prompt to pick a mode on first launch.
+show_startup_tips false
+show_release_notes false
+theme "night-owl"
+
+// Native app (`zellij terminal`) rendering. "NFM" is the Nerd Font Mono
+// variant: icons stay one cell wide, which keeps terminal layouts aligned.
+terminal {
+    font "JetBrainsMono NFM"
+    font_size 14
+}

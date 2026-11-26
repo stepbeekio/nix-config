@@ -192,15 +192,10 @@ in
   programs.starship.enable = true;
 
   # Terminal multiplexer. Shell integration (auto-start in every zsh) stays
-  # off; run `zellij` (or `zellij attach`) when you want a session.
-  programs.zellij = {
-    enable = true;
-    settings = {
-      # Don't prompt to pick a mode on first launch.
-      show_startup_tips = false;
-      show_release_notes = false;
-    };
-  };
+  # off; run `zellij` (or `zellij attach`) when you want a session. Config
+  # lives in config/zellij (no `settings` here, so home-manager doesn't
+  # generate a conflicting config.kdl).
+  programs.zellij.enable = true;
 
   # Keys live in 1Password; its agent serves them (Touch ID per use).
   programs.ssh = {
@@ -243,6 +238,7 @@ in
 
   xdg.configFile."nvim".source = repoConfig "nvim";
   xdg.configFile."doom".source = repoConfig "doom";
+  xdg.configFile."zellij".source = repoConfig "zellij";
 
   # Only the global instructions file; the rest of ~/.claude is Claude Code's state.
   home.file.".claude/CLAUDE.md".source = repoConfig "claude/CLAUDE.md";

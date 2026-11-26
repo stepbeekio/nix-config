@@ -13,6 +13,7 @@ Declarative setup for my Mac (`Stephens-MacBook-Air`), using
 | `home.nix`    | User level: CLI packages, git/jj, zsh + prezto, zellij, ssh, direnv, colima. |
 | `config/nvim` | LazyVim config, symlinked to `~/.config/nvim`.                        |
 | `config/doom` | Doom Emacs config, symlinked to `~/.config/doom`.                     |
+| `config/zellij` | Zellij config, symlinked to `~/.config/zellij`.                     |
 
 The `config/` directories are live symlinks into this repo, so edits take
 effect immediately without a rebuild.
