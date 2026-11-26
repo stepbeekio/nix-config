@@ -191,6 +191,17 @@ in
 
   programs.starship.enable = true;
 
+  # Terminal multiplexer. Shell integration (auto-start in every zsh) stays
+  # off; run `zellij` (or `zellij attach`) when you want a session.
+  programs.zellij = {
+    enable = true;
+    settings = {
+      # Don't prompt to pick a mode on first launch.
+      show_startup_tips = false;
+      show_release_notes = false;
+    };
+  };
+
   # Keys live in 1Password; its agent serves them (Touch ID per use).
   programs.ssh = {
     enable = true;

@@ -10,7 +10,7 @@ Declarative setup for my Mac (`Stephens-MacBook-Air`), using
 | ------------- | --------------------------------------------------------------------- |
 | `flake.nix`   | Inputs (nixpkgs unstable, nix-darwin, home-manager) and the host.     |
 | `darwin.nix`  | System level: macOS defaults, Touch ID sudo, Homebrew casks.          |
-| `home.nix`    | User level: CLI packages, git/jj, zsh + prezto, ssh, direnv, colima.  |
+| `home.nix`    | User level: CLI packages, git/jj, zsh + prezto, zellij, ssh, direnv, colima. |
 | `config/nvim` | LazyVim config, symlinked to `~/.config/nvim`.                        |
 | `config/doom` | Doom Emacs config, symlinked to `~/.config/doom`.                     |
 
