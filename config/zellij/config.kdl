@@ -6,6 +6,9 @@ show_startup_tips false
 show_release_notes false
 theme "night-owl"
 
+// Don't keep exited sessions around for resurrection: a killed session is gone.
+session_serialization false
+
 // Native app (`zellij terminal`) rendering. "NFM" is the Nerd Font Mono
 // variant: icons stay one cell wide, which keeps terminal layouts aligned.
 terminal {
